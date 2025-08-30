@@ -2,8 +2,8 @@
 
 namespace CodeKoKura\LaravelOwnable\Tests;
 
-use Orchestra\Testbench\TestCase as Orchestra;
 use CodeKoKura\LaravelOwnable\OwnableServiceProvider;
+use Orchestra\Testbench\TestCase as Orchestra;
 
 class TestCase extends Orchestra
 {
@@ -18,9 +18,9 @@ class TestCase extends Orchestra
     {
         config()->set('database.default', 'testing');
         config()->set('database.connections.testing', [
-            'driver'   => 'sqlite',
+            'driver' => 'sqlite',
             'database' => ':memory:',
-            'prefix'   => '',
+            'prefix' => '',
         ]);
     }
 }

@@ -2,8 +2,8 @@
 
 namespace CodeKoKura\LaravelOwnable\Traits;
 
-use Illuminate\Database\Eloquent\Model;
 use CodeKoKura\LaravelOwnable\Exceptions\UnauthorizedException;
+use Illuminate\Database\Eloquent\Model;
 
 trait Ownable
 {
@@ -22,13 +22,13 @@ trait Ownable
     public function isOwner($userOrId): bool
     {
         $userId = $this->extractUserId($userOrId);
-        
+
         if ($userId === null) {
             return false;
         }
 
         $columns = $this->getOwnableColumns();
-        
+
         foreach ($columns as $column) {
             if ($this->{$column} == $userId) {
                 return true;
@@ -43,13 +43,13 @@ trait Ownable
      */
     public function isAdmin($userOrId): bool
     {
-        if (!config('ownable.admin_bypass.enabled', true)) {
+        if (! config('ownable.admin_bypass.enabled', true)) {
             return false;
         }
 
         $user = $this->getUserObject($userOrId);
-        
-        if (!$user) {
+
+        if (! $user) {
             return false;
         }
 
@@ -115,6 +115,7 @@ trait Ownable
 
         if (is_numeric($userOrId)) {
             $userModel = config('ownable.user_model', \App\Models\User::class);
+
             return $userModel::find($userOrId);
         }
 
@@ -127,7 +128,7 @@ trait Ownable
     protected function checkAdminWithConfig($user, array $config): bool
     {
         $column = $config['column'] ?? 'role';
-        
+
         if ($column === 'role_id' && isset($config['admin_ids'])) {
             return in_array($user->{$column}, $config['admin_ids']);
         }
@@ -146,7 +147,7 @@ trait Ownable
     {
         $userId = $this->extractUserId($userOrId);
         $columns = $this->getOwnableColumns();
-        
+
         return $query->where(function ($q) use ($columns, $userId) {
             foreach ($columns as $column) {
                 $q->orWhere($column, $userId);

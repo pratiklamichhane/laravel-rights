@@ -3,32 +3,32 @@
 namespace CodeKoKura\LaravelOwnable\Middleware;
 
 use Closure;
-use Illuminate\Http\Request;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use CodeKoKura\LaravelOwnable\Traits\Ownable;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\Request;
 
 class AuthorizeOwnable
 {
     /**
      * Handle an incoming request.
      */
-    public function handle(Request $request, Closure $next, string $parameter = 'id', string $model = null)
+    public function handle(Request $request, Closure $next, string $parameter = 'id', ?string $model = null)
     {
         $user = $request->user();
-        
-        if (!$user) {
+
+        if (! $user) {
             abort(401, 'Authentication required.');
         }
 
         // Get the model instance from route parameters
         $modelInstance = $this->getModelFromRoute($request, $parameter, $model);
-        
-        if (!$modelInstance) {
+
+        if (! $modelInstance) {
             abort(404, 'Resource not found.');
         }
 
         // Check if model uses Ownable trait
-        if (!$this->usesOwnableTrait($modelInstance)) {
+        if (! $this->usesOwnableTrait($modelInstance)) {
             abort(500, 'Model does not use Ownable trait.');
         }
 
@@ -48,8 +48,8 @@ class AuthorizeOwnable
     protected function getModelFromRoute(Request $request, string $parameter, ?string $model)
     {
         $id = $request->route($parameter);
-        
-        if (!$id) {
+
+        if (! $id) {
             return null;
         }
 
@@ -64,7 +64,7 @@ class AuthorizeOwnable
 
         // Try to determine model from route binding
         $routeParameters = $request->route()->parameters();
-        
+
         foreach ($routeParameters as $key => $value) {
             if ($key === $parameter && is_object($value)) {
                 return $value;

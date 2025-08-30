@@ -2,9 +2,9 @@
 
 namespace CodeKoKura\LaravelOwnable;
 
+use CodeKoKura\LaravelOwnable\Middleware\AuthorizeOwnable;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
-use CodeKoKura\LaravelOwnable\Middleware\AuthorizeOwnable;
 
 class OwnableServiceProvider extends ServiceProvider
 {
@@ -35,7 +35,7 @@ class OwnableServiceProvider extends ServiceProvider
         });
 
         Blade::directive('endown', function () {
-            return "<?php endif; ?>";
+            return '<?php endif; ?>';
         });
 
         Blade::directive('admin', function ($expression) {
@@ -43,7 +43,7 @@ class OwnableServiceProvider extends ServiceProvider
         });
 
         Blade::directive('endadmin', function () {
-            return "<?php endif; ?>";
+            return '<?php endif; ?>';
         });
     }
 }

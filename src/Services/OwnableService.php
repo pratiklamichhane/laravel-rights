@@ -12,8 +12,8 @@ class OwnableService
     public function canAccess($model, $user = null): bool
     {
         $user = $user ?? Auth::user();
-        
-        if (!$user || !method_exists($model, 'canAccess')) {
+
+        if (! $user || ! method_exists($model, 'canAccess')) {
             return false;
         }
 
@@ -26,14 +26,14 @@ class OwnableService
     public function isAdmin($user = null): bool
     {
         $user = $user ?? Auth::user();
-        
-        if (!$user) {
+
+        if (! $user) {
             return false;
         }
 
         $config = config('ownable.admin_bypass');
         $column = $config['column'] ?? 'role';
-        
+
         if ($column === 'role_id' && isset($config['admin_ids'])) {
             return in_array($user->{$column}, $config['admin_ids']);
         }
